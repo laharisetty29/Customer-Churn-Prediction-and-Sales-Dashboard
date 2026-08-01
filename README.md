@@ -77,19 +77,27 @@ Churn rate in this dataset is ~2%, making it a highly imbalanced classification 
 ## 🚀 Running Locally
 
 ### 1. Clone the repository
+```bash
 git clone https://github.com/laharisetty29/Customer-Churn-Prediction-and-Sales-Dashboard.git
 cd Customer-Churn-Prediction-and-Sales-Dashboard
+```
 
 ### 2. Create and activate a virtual environment
+```bash
 python -m venv venv
 venv\Scripts\activate        # Windows
 source venv/bin/activate     # Mac/Linux
+```
 
 ### 3. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
 ### 4. Run the app
+```bash
 streamlit run app.py
+```
 
 The app will open at `http://localhost:8501`.
 
@@ -111,6 +119,5 @@ This app is deployed on **Streamlit Community Cloud**. Any push to the `main` br
 
 ## 👤 Author
 
-**Lahari Setty**
-- Portfolio: [lahari-portfoilio.netlify.app](https://lahari-portfoilio.netlify.app)
+**Lahari Gadamsetty**
 - GitHub: [@laharisetty29](https://github.com/laharisetty29)
