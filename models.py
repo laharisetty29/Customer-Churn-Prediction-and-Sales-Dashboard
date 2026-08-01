@@ -41,24 +41,23 @@ def build_models(y_train):
         "Logistic Regression": LogisticRegression(class_weight="balanced", max_iter=1000),
         "Decision Tree": DecisionTreeClassifier(class_weight="balanced", random_state=42),
         "Random Forest": RandomForestClassifier(
-            n_estimators=300, class_weight="balanced", random_state=42, n_jobs=-1
+            n_estimators=100, max_depth=12, class_weight="balanced", random_state=42, n_jobs=-1
         ),
         "Neural Network (MLP)": MLPClassifier(
-            hidden_layer_sizes=(64, 32), max_iter=500, random_state=42
+            hidden_layer_sizes=(32, 16), max_iter=200, random_state=42
         ),
     }
     if XGB_AVAILABLE:
         pos_weight = (y_train == 0).sum() / max((y_train == 1).sum(), 1)
         models["XGBoost"] = XGBClassifier(
-            n_estimators=300, scale_pos_weight=pos_weight, eval_metric="logloss",
-            random_state=42, use_label_encoder=False
+            n_estimators=100, max_depth=6, scale_pos_weight=pos_weight, eval_metric="logloss",
+            random_state=42, n_jobs=-1
         )
     if LGBM_AVAILABLE:
         models["LightGBM"] = LGBMClassifier(
-            n_estimators=300, class_weight="balanced", random_state=42
+            n_estimators=100, class_weight="balanced", random_state=42, n_jobs=-1
         )
     return models
-
 
 def train_all_models(models, X_train_s, y_train):
     for model in models.values():
