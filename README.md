@@ -42,6 +42,7 @@ This project leverages Data Analytics and Machine Learning to analyze customer b
 
 ## 📂 Project Structure
 
+```
 churn/
 ├── app.py                                  # Main Streamlit dashboard
 ├── config.py                               # CSV path & target column config
@@ -52,6 +53,7 @@ churn/
 ├── cleaned_customer_churn_dataset.csv      # Dataset
 └── README.md
 
+```
 ---
 
 ## 📊 Dataset
