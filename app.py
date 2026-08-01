@@ -1,3 +1,5 @@
+"""Streamlit dashboard entry point. Run with: streamlit run app.py"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -12,6 +14,13 @@ from models import (
 from clustering import scale_features, kmeans_elbow, kmeans_fit, pca_2d, dbscan_outliers
 
 st.set_page_config(page_title="Customer Churn Dashboard", layout="wide")
+
+
+@st.cache_resource
+def train_cached(X_train_s, y_train):
+    models = build_models(y_train)
+    return train_all_models(models, X_train_s, y_train)
+
 
 # ---------------- Load data ----------------
 st.sidebar.title("⚙️ Data Source")
@@ -87,11 +96,10 @@ elif page == "Model Comparison":
     X_train_s, X_test_s, y_train, y_test, scaler = split_and_scale(df, feature_cols, TARGET_COL, test_size)
 
     with st.spinner("Training models..."):
-        models = build_models(y_train)
-        trained_models = train_all_models(models, X_train_s, y_train)
+        trained_models = train_cached(X_train_s, y_train)
         results_df, roc_data = evaluate_models(trained_models, X_test_s, y_test)
 
-    st.dataframe(results_df.style.format({c: "{:.3f}" for c in results_df.columns[1:]}), use_container_width=True)
+    st.dataframe(results_df.style.format({c: "{:.3f}" for c in results_df.columns[1:]}), width='stretch')
 
     st.subheader("ROC Curves")
     fig, ax = plt.subplots(figsize=(6, 5))
